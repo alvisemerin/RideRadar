@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-night: #1e1b4b;
+  --color-ink: #eef2ff;
+  --color-plum: #ede9fe;
+  --color-violet: #6d4aff;
+  --color-rose: #ec4899;
+  --color-saffron: #f97316;
+  --color-sun: #d97706;
+  --color-mint: #059669;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 50%, #fff7ed 100%) fixed;
+  color: #1e293b;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.local-script {
+  font-family: "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Malayalam", "Noto Sans Gujarati", var(--font-sans);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #6d4aff 0%, #ec4899 55%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-dusk {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(249, 115, 22, 0.12), transparent 60%),
+    radial-gradient(800px 500px at 0% 10%, rgba(109, 74, 255, 0.14), transparent 60%);
+}
+
+.bg-sunset {
+  background: linear-gradient(120deg, #6d4aff 0%, #ec4899 55%, #f97316 100%);
+}
+.bg-sunset, .bg-sunset *, .animated-gradient, .animated-gradient * { color: #fff; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 8px 30px rgba(76, 29, 149, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.border-gradient {
+  position: relative;
+  border-radius: 1.5rem;
+}
+.border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(130deg, rgba(249,115,22,.5), rgba(236,72,153,.35), rgba(109,74,255,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Animated gradient used on CTA blocks */
+.animated-gradient {
+  background: linear-gradient(120deg, #6d4aff, #ec4899, #f97316, #ec4899, #6d4aff);
+  background-size: 300% 300%;
+  animation: gradient-shift 14s ease infinite;
+}
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Radar sweep for the logo */
+@keyframes sweep { to { transform: rotate(360deg); } }
+.radar-sweep { animation: sweep 3.2s linear infinite; transform-origin: 50% 50%; }
+
+@keyframes ping-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.ping-ring { animation: ping-ring 2.4s ease-out infinite; }
+
+/* Highway */
+@keyframes drive-right {
+  from { transform: translateX(-340px); }
+  to { transform: translateX(calc(100vw + 340px)); }
+}
+@keyframes drive-left {
+  from { transform: translateX(calc(100vw + 260px)) scaleX(-1); }
+  to { transform: translateX(-260px) scaleX(-1); }
+}
+@keyframes dash-scroll {
+  from { background-position-x: 0; }
+  to { background-position-x: -120px; }
+}
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -1px; }
+}
+@keyframes wheel-spin { to { transform: rotate(360deg); } }
+@keyframes skyline-pan {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.vehicle-right { position: absolute; left: 0; animation-name: drive-right; animation-timing-function: linear; animation-iteration-count: infinite; }
+.vehicle-left { position: absolute; left: 0; animation-name: drive-left; animation-timing-function: linear; animation-iteration-count: infinite; }
+.vehicle-body { animation: bob 0.6s ease-in-out infinite; }
+.wheel { transform-box: fill-box; transform-origin: center; animation: wheel-spin 0.5s linear infinite; }
+.lane-dashes {
+  background-image: linear-gradient(90deg, rgba(241, 245, 249, 0.9) 0 60px, transparent 60px 120px);
+  background-size: 120px 4px;
+  background-repeat: repeat-x;
+  animation: dash-scroll 0.7s linear infinite;
+}
+.skyline-track { animation: skyline-pan 60s linear infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 30s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+::selection { background: #fdba74; color: #1e1b4b; }
+
+/* ---------- Dark mode ---------- */
+.dark body { background: linear-gradient(135deg, #0f0a24 0%, #1a0f3a 50%, #24112e 100%) fixed; color: #e8e4f5; }
+.dark .text-slate-900 { color: #fff; }
+.dark .text-slate-600 { color: rgba(255,255,255,.74); }
+.dark .text-slate-500 { color: rgba(255,255,255,.58); }
+.dark .text-slate-400 { color: rgba(255,255,255,.42); }
+.dark .bg-slate-900\/5 { background-color: rgba(255,255,255,.06); }
+.dark .bg-slate-900\/10, .dark .bg-slate-900\/20 { background-color: rgba(255,255,255,.12); }
+.dark .border-slate-200 { border-color: rgba(255,255,255,.12); }
+.dark .bg-white\/80, .dark .bg-white\/70 { background-color: rgba(255,255,255,.07); }
+.dark .bg-white\/60, .dark .bg-white\/40 { background-color: rgba(255,255,255,.04); }
+.dark .glass { background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border-color: rgba(255,255,255,.12); box-shadow: none; }
+.dark select, .dark input { background-color: #1e1b4b; color: #fff; }
+.dark option { background: #1e1b4b; color: #fff; }
+.dark .border-white { border-color: #0f0a24; }
+.dark .text-gradient { background-image: linear-gradient(100deg, #ffc25c 0%, #ff7a1a 35%, #ff3d81 65%, #b98cff 100%); }
+.dark .bg-dusk { background: radial-gradient(900px 500px at 85% -10%, rgba(249,115,22,.22), transparent 60%), radial-gradient(800px 500px at 0% 10%, rgba(109,74,255,.3), transparent 60%); }
+.dark .highway { filter: brightness(.7) saturate(1.05); }
+.dark .surface { background-color: #1e1b4b; }
+.dark .highway-fade { display: none; }
+.dark [style*="linear-gradient(160deg"] { background: radial-gradient(ellipse at 50% 30%, #3a1773 0%, #1a0b3d 60%, #12072e 100%) !important; }
+.dark .text-sun { color: #ffc25c; }
+.dark .text-mint { color: #2ee6a6; }
