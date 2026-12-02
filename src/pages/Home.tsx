@@ -195,13 +195,13 @@ function GifSection() {
     <section className="mx-auto max-w-7xl px-6 py-16">
       <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
         <Reveal>
-          <img src="/manus-storage/highway_bc0c094c.gif" alt="Looping animation of cabs, SUVs, autos and bike taxis driving on an Indian expressway" className="w-full rounded-2xl border border-slate-200 shadow-xl" />
+          <img src="/manus-storage/highway.gif" alt="Looping animation of cabs, SUVs, autos and bike taxis driving on an Indian expressway" className="w-full rounded-2xl border border-slate-200 shadow-xl" />
         </Reveal>
         <Reveal delay={0.1}>
           <Eyebrow>Shareable GIF</Eyebrow>
           <h3 className="mt-4 font-display text-3xl font-extrabold tracking-tight">Share it with your family group.</h3>
           <p className="mt-3 text-slate-600">A looping highway GIF with every ride category on the road, ready for WhatsApp, Telegram or travel communities.</p>
-          <a href="/manus-storage/highway_bc0c094c.gif" download="rideradar-highway.gif" className="bg-sunset mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold"><Download size={18} /> Download GIF</a>
+          <a href="/manus-storage/highway.gif" download="rideradar-highway.gif" className="bg-sunset mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold"><Download size={18} /> Download GIF</a>
         </Reveal>
       </div>
     </section>

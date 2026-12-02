@@ -1,11 +1,11 @@
 /* Photoreal highway strip: studio-shot vehicles driving across a real road background. */
 
 export const VEHICLE_IMG = {
-  sedan: "/manus-storage/sedan-trim_8c6fa795.webp",
-  suv: "/manus-storage/suv-trim_5c47dfe0.webp",
-  auto: "/manus-storage/auto-trim_fde27321.webp",
-  bike: "/manus-storage/bike-trim_550d3395.webp",
-  hatch: "/manus-storage/hatch-trim_91eefd9c.webp",
+  sedan: "/manus-storage/sedan-trim.webp",
+  suv: "/manus-storage/suv-trim.webp",
+  auto: "/manus-storage/auto-trim.webp",
+  bike: "/manus-storage/bike-trim.webp",
+  hatch: "/manus-storage/hatch-trim.webp",
 } as const;
 export const SKYLINE = "/manus-storage/skyline_9a6518fa.webp";
 
